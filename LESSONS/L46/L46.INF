@@ -1,0 +1,10 @@
+.title  The cockpit: a skin, places for the instruments, and the world cut to the window
+.what   Lesson 2D's flight in OWL FLY III's cockpit. The cockpit is a skin - COCKPIT.BMP, 320 x 200, colour nought the window - with places for the instruments, and the world is drawn only where the window shows it: the fillers stop at the window's last row, and the eye looks out of the window's middle. F2 takes it down. SRTM data courtesy of the U.S. Geological Survey
+.tier   LESSON
+.main   FLYCKP.ASM
+.needs  PLANEG.INC PLANEH.INC COCKPIT.INC COCKPIT.BMP FIGHTER.OBJ FIGHTER.MTL BOMBER.OBJ BOMBER.MTL PICKET.OBJ PICKET.MTL TRANSPRT.OBJ TRANSPRT.MTL TANKER.OBJ TANKER.MTL
+.build  FASM FLYCKP.ASM FLYCKP.EXE
+.run    FLYCKP.EXE
+.cycles 200000
+.uses   INT LGDT IMUL DIV IDIV SHRD SHLD
+.engine ENGINE\E_CPU.INC ENGINE\E_MATH.INC ENGINE\E_TERR.INC ENGINE\E_M3D.INC ENGINE\E_RAST.INC

@@ -1,0 +1,10 @@
+.title  The town: buildings by rule, a depth for every pixel, pictures in four sizes
+.what   TOOLS\TownGen builds the towns of the Da Nang map the way the flight simulators of those years did: a library of a dozen buildings - houses, rows of tube houses, blocks of 4 to 13 floors, towers of 21 and 34, a works - each a few boxes with the detail in the picture on its walls, and a list of where each one stands, on the ground of the map, square by square: CITIES.BIN. FLYTOWN is lesson 2B's flight with the towns in it - Da Nang's centre to the north-east of the start, An Hai, Hoa Khanh's works, Ngu Hanh Son, villages. Each square's buildings are drawn straight after its ground, so a nearer hill hides them; between buildings a depth for every pixel decides; near walls take their picture in the one of four sizes whose texel is about a pixel, far walls its colour. SRTM data courtesy of the U.S. Geological Survey
+.tier   LESSON
+.main   FLYTOWN.ASM
+.needs  TOWNG.INC TOWNH.INC
+.build  FASM FLYTOWN.ASM FLYTOWN.EXE
+.run    FLYTOWN.EXE
+.cycles 200000
+.uses   INT LGDT IMUL DIV IDIV SHRD SHLD
+.engine ENGINE\E_CPU.INC ENGINE\E_MATH.INC ENGINE\E_TERR.INC ENGINE\E_M3D.INC ENGINE\E_RAST.INC

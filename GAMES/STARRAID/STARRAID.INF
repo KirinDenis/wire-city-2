@@ -1,0 +1,7 @@
+.title  STAR RAID - a block of raiders marches down on your gun
+.what   Four rows of raiders, bombs, waves that come lower; a KIT T_ARCADE game
+.tier   GAME
+.main   STARRAID.ASM
+.build  FASM STARRAID.ASM STARRAID.COM
+.run    STARRAID.COM
+.engine ENGINE\E_8086.INC KIT\LIB

@@ -301,7 +301,10 @@ GETZONE:
 ;  WORLDH - map height H (0..255) -> world height.  Sea floor clamps to 0,
 ;  land rises 5/unit, mountains (H>200) climb twice as fast -> peaks ~1110.
 ;   in: AX = raw H   out: AX = world height
+;  A program that reads a REAL map brings its own WORLDH and says OWNWORLDH:
+;  then this one is left out (lesson 2A, LESSONS\L42).
 ; ============================================================================
+if ~ defined OWNWORLDH
 WORLDH: sub  ax,88
         jns  .w0
         xor  ax,ax              ; below sea level -> 0 (water surface)
@@ -314,3 +317,4 @@ WORLDH: sub  ax,88
         sub  bx,560
         add  ax,bx              ; doubled slope above 560 -> peaks ~1110
 .w1:   ret
+end if

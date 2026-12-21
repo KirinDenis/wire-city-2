@@ -1,0 +1,10 @@
+.title  The aeroplanes from OBJ files: the traffic made in a modeller, read by the game
+.what   Lesson 1E drew the traffic from tables of thirteen corners typed into the source. Now each type is a Wavefront OBJ with its MTL - FIGHTER, BOMBER, PICKET, TRANSPRT, TANKER - 300 to 570 triangles each, at their real size in metres, made by TOOLS\PlaneGen the way Blender exports: y up, the nose towards -z. The host carries the ten files into memory as they are; the game reads their letters at its first frame with lesson 2C's reader - v, f, usemtl, newmtl, Kd - and works out every triangle's normal from its corners. Each frame an aeroplane is turned by its heading (your own, seen with F3, by its pitch and roll too), the sun is turned into its frame so every triangle's light is three multiplies, and a pixel is kept only where it is nearer than what is there: a depth buffer, because a wing hides its own fuselage. Export your own model from Blender as FIGHTER.OBJ and it flies in the fighter's place. SRTM data courtesy of the U.S. Geological Survey
+.tier   LESSON
+.main   FLYOBJ.ASM
+.needs  PLANEG.INC PLANEH.INC FIGHTER.OBJ FIGHTER.MTL BOMBER.OBJ BOMBER.MTL PICKET.OBJ PICKET.MTL TRANSPRT.OBJ TRANSPRT.MTL TANKER.OBJ TANKER.MTL
+.build  FASM FLYOBJ.ASM FLYOBJ.EXE
+.run    FLYOBJ.EXE
+.cycles 200000
+.uses   INT LGDT IMUL DIV IDIV SHRD SHLD
+.engine ENGINE\E_CPU.INC ENGINE\E_MATH.INC ENGINE\E_TERR.INC ENGINE\E_M3D.INC ENGINE\E_RAST.INC

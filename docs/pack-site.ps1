@@ -43,7 +43,8 @@ $games = @(
   @{ dir = "MULTSOKO"; name = "MULTIPLAY SOKO";                                                         repo = "GAMES\MULTSOKO";        exe = "MULTSOKO.COM" },
   # pre: a line RUN.BAT says first. MULTIPLAY SOKO II sets the CPU as fast
   # as it goes - a saved `auto` is 3000 cycles, which its testers met.
-  @{ dir = "MULTSOK2"; name = "MULTIPLAY SOKO II";                                                      repo = "GAMES\MULTSOK2";        exe = "MULTSOK2.COM"; pre = 'config -set "cpu cycles=max"' }
+  @{ dir = "MULTSOK2"; name = "MULTIPLAY SOKO II";                                                      repo = "GAMES\MULTSOK2";        exe = "MULTSOK2.COM"; pre = 'config -set "cpu cycles=max"' },
+  @{ dir = "STARRAID"; name = "STAR RAID";                                                              repo = "GAMES\STARRAID";        exe = "STARRAID.COM" }
 )
 
 # What of a game's folder in the repository is the game: the program and

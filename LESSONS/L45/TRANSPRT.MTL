@@ -1,0 +1,9 @@
+# A transport: four turboprops under a high wing: the paints
+newmtl Top
+Kd 0.370 0.410 0.290
+newmtl Belly
+Kd 0.510 0.550 0.450
+newmtl Glass
+Kd 0.100 0.150 0.240
+newmtl Engine
+Kd 0.290 0.300 0.270

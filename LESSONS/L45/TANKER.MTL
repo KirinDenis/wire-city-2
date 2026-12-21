@@ -1,0 +1,13 @@
+# A tanker: two big jets under a low swept wing, and the boom: the paints
+newmtl Top
+Kd 0.690 0.710 0.740
+newmtl Belly
+Kd 0.800 0.810 0.830
+newmtl Glass
+Kd 0.100 0.150 0.240
+newmtl Engine
+Kd 0.410 0.420 0.450
+newmtl Intake
+Kd 0.120 0.120 0.130
+newmtl Nozzle
+Kd 0.200 0.190 0.180

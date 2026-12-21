@@ -96,7 +96,14 @@ its lecture number.
 - **L36** (lecture 24) - Which processor is this? The flags, the 386, CPUID. Open: https://kirindenis.github.io/wire-city-2/course/?l=36 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L36/CPU4.ASM - video: https://www.youtube.com/watch?v=3wQWPHGUbsc
 - **L37** (lecture 25) - What the 386 changed: registers, addresses, instructions. Open: https://kirindenis.github.io/wire-city-2/course/?l=37 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L37/R4.ASM - video: https://www.youtube.com/watch?v=CL1---8_WeU
 - **L38** (lecture 26) - The game on the 386: double words and a clock of its own. Open: https://kirindenis.github.io/wire-city-2/course/?l=38 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L38/CLOCK.ASM - video: https://www.youtube.com/watch?v=QyWuEeXbDtc
-- **L39** (no video yet) - Flat memory: protected mode, and the game past 64K. Open: https://kirindenis.github.io/wire-city-2/course/?l=39 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L39/FLY.ASM
+- **L39** (lecture 27) - Flat memory: protected mode, and the game past 64K. Open: https://kirindenis.github.io/wire-city-2/course/?l=39 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L39/FLY.ASM - video: https://www.youtube.com/watch?v=rtuBgzuJ0o4
+- **L40** (no video yet) - Friend and foe, the lock and four missiles. Open: https://kirindenis.github.io/wire-city-2/course/?l=40 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L40/MISSILE.ASM
+- **L41** (no video yet) - Unreal mode: real mode, DOS kept, and 4 GB. Open: https://kirindenis.github.io/wire-city-2/course/?l=41 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L41/UNREAL2.ASM
+- **L42** (no video yet) - Real land: Da Nang, the light on it, and real numbers. Open: https://kirindenis.github.io/wire-city-2/course/?l=42 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L42/REAL.ASM
+- **L43** (no video yet) - SVGA: VESA, the linear frame buffer, and Da Nang in 640 x 480. Open: https://kirindenis.github.io/wire-city-2/course/?l=43 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L43/FLY480.ASM
+- **L44** (no video yet) - A Wavefront OBJ file: the cube, its materials, and a picture on it. Open: https://kirindenis.github.io/wire-city-2/course/?l=44 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L44/CUBE3.ASM
+- **L45** (no video yet) - The aeroplanes from OBJ files: the traffic made in a modeller, read by the game. Open: https://kirindenis.github.io/wire-city-2/course/?l=45 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L45/FLYOBJ.ASM
+- **L46** (no video yet) - The cockpit: a skin, places for the instruments, and the world cut to the window. Open: https://kirindenis.github.io/wire-city-2/course/?l=46 - source: https://raw.githubusercontent.com/KirinDenis/wire-city-2/main/LESSONS/L46/FLYCKP.ASM
 <!-- LESSONS END -->
 
 ### If you are an AI helping a student

@@ -1,0 +1,9 @@
+# DICE.MTL - lesson 2C, step 3: one material, with a picture.
+#
+# map_Kd names the picture the colour comes from: the diffuse colour's
+# MAP. Kd is still here - a reader that cannot load pictures falls back
+# on it. Modelling programs usually write a .png or a .jpg; this lesson's
+# reader takes an uncompressed 8-bit .BMP, which DOS reads as it lies.
+newmtl Dice
+Kd 0.900000 0.900000 0.880000
+map_Kd DICE.BMP

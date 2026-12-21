@@ -1,0 +1,3 @@
+@echo off
+REM RUN.BAT - STAR RAID. From C:\: cd GAMES\STARRAID, then RUN.
+STARRAID.COM

@@ -1,0 +1,10 @@
+.title  Friend and foe, the lock and four missiles
+.what   Lesson 27's flight, and the five aeroplanes take sides: the fighter, the bomber and the radar picket are foes in yellow diamonds and shoot at you; the transport and the tanker are ours in green squares and never shoot. LOCK: Enter steps a lock - one byte - on to the next aeroplane in sight, friends too; the locked one is boxed in red, its range is Newton's root of a sum of squares in double words, F3 walks the eye round the sky and F4 keeps it on the lock. A key latch keeps a tap shorter than a frame. MISSILE: four on the rails, Backspace fires. A missile is a round that steers: your velocity plus a kick, a motor, the air, gravity, four quarter steps a tick, and a fuse. Its head aims where the target will be, not where it is, and its fin may turn the velocity by 40 g a tick and no more. F5 rides it: the missile's heading and pitch are the angles of its velocity, an arctangent made from the sine table read backwards
+.tier   LESSON
+.main   MISSILE.ASM
+.needs  LOCK.ASM
+.build  FASM LOCK.ASM LOCK.EXE
+.build  FASM MISSILE.ASM MISSILE.EXE
+.run    MISSILE.EXE
+.uses   PUSHAD POPAD IMUL IDIV DIV MOVSX MOVZX CDQ
+.engine ENGINE\E_CPU.INC ENGINE\E_MATH.INC ENGINE\E_TERR.INC ENGINE\E_M3D.INC ENGINE\E_RAST.INC

@@ -1,0 +1,55 @@
+# TOWN.MTL - made by TOOLS\TownGen: a name, its colour (Kd),
+# and for some a picture (map_Kd) the colour comes from instead.
+
+newmtl Brick
+Kd 0.730 0.360 0.240
+map_Kd BRICK.BMP
+
+newmtl Cream
+Kd 0.910 0.840 0.690
+map_Kd CREAM.BMP
+
+newmtl Yellow
+Kd 0.880 0.720 0.330
+map_Kd YELLOW.BMP
+
+newmtl Glass
+Kd 0.270 0.550 0.590
+map_Kd GLASS.BMP
+
+newmtl Mint
+Kd 0.610 0.770 0.660
+map_Kd MINT.BMP
+
+newmtl Peach
+Kd 0.890 0.590 0.440
+map_Kd PEACH.BMP
+
+newmtl Shop
+Kd 0.200 0.160 0.140
+map_Kd SHOP.BMP
+
+newmtl Tiles
+Kd 0.690 0.280 0.170
+map_Kd TILES.BMP
+
+newmtl Roof
+Kd 0.740 0.740 0.720
+
+newmtl Road
+Kd 0.310 0.320 0.350
+
+newmtl Walk
+Kd 0.800 0.780 0.730
+
+newmtl Grass
+Kd 0.450 0.660 0.310
+
+newmtl Leaves
+Kd 0.270 0.530 0.220
+
+newmtl White
+Kd 0.940 0.930 0.890
+
+newmtl Dark
+Kd 0.190 0.220 0.290

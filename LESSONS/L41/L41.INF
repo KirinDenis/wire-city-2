@@ -1,0 +1,10 @@
+.title  Unreal mode: real mode, DOS kept, and 4 GB
+.what   A trick Max Muster (youtube.com/@maxmuster7003) wrote under lesson 27. A segment register is wider than sixteen bits: behind the selector is a hidden start, length and kind, filled from the GDT only by a load in protected mode. UNREAL1 is FLAT2 with one line left out: ES and FS get the flat 4 GB line in protected mode, and on the way back nobody puts the 64K line back - so in real mode, interrupts on, DOS printing, MOV [FS:EDI] with the 67h prefix reaches the whole megabyte above the first. UNREAL2 uses it: sixteen pictures of rings drawn into HIMEM's megabyte, shown a tick at a time by REP MOVS from FS to ES, the BIOS keeping the clock and the keys. Measured: DOSBox-X does not check a segment's length in real mode at all, so there every real mode is unreal; a 386 stops at exception 13
+.tier   LESSON
+.main   UNREAL2.ASM
+.needs  UNREAL1.ASM
+.build  FASM UNREAL1.ASM UNREAL1.COM
+.build  FASM UNREAL2.ASM UNREAL2.COM
+.run    UNREAL2.COM
+.uses   LGDT MOVS SMSW IMUL MUL
+.engine ENGINE\E_CPU.INC

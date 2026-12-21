@@ -2,9 +2,9 @@
     "playlist":  "PLYAv8-EdgIF8",
     "disk":  {
                  "url":  "disk.zip",
-                 "version":  "28C8C5C639B0",
-                 "files":  736,
-                 "bytes":  17535694
+                 "version":  "0EA7BB14AA5B",
+                 "files":  841,
+                 "bytes":  23223910
              },
     "lessons":  [
                     {
@@ -478,14 +478,102 @@
                     {
                         "id":  "L39",
                         "folder":  "L39",
-                        "lecture":  "",
+                        "lecture":  "27",
                         "title":  "Flat memory: protected mode, and the game past 64K",
                         "about":  "CLOCK.COM of lesson 26 was 64803 bytes: a .COM is one segment, and it was full. Three small programs, one growing, go and get the memory above one megabyte. FLAT1 looks: CR0\u0027s PE bit read by SMSW (real mode, or a memory manager\u0027s virtual 8086), the A20 gate tested by writing at 0000:0500 and FFFF:0510, and HIMEM\u0027s free memory through XMS. FLAT2 asks HIMEM for a megabyte, opens A20 itself through the keyboard controller\u0027s output port, writes a GDT, sets PE, writes the megabyte through a flat selector and reads it back, and comes home. FLAT3 stays there: an IDT, the interrupt controller moved to INT 32, the timer at 72.8 ticks a second, its own keys, a picture drawn above 1 MB and copied to 0A0000h, and a fault comes home with its number. FLY is lesson 26\u0027s flight as a 32-bit protected-mode program in an .EXE: the back buffer and the tables in HIMEM\u0027s memory behind selectors, every 16-bit habit that breaks in 32-bit code named where it was fixed",
                         "main":  "FLY.ASM",
                         "buildable":  true,
                         "size":  491665,
+                        "video":  "rtuBgzuJ0o4",
+                        "length":  "11:51"
+                    },
+                    {
+                        "id":  "L40",
+                        "folder":  "L40",
+                        "lecture":  "",
+                        "title":  "Friend and foe, the lock and four missiles",
+                        "about":  "Lesson 27\u0027s flight, and the five aeroplanes take sides: the fighter, the bomber and the radar picket are foes in yellow diamonds and shoot at you; the transport and the tanker are ours in green squares and never shoot. LOCK: Enter steps a lock - one byte - on to the next aeroplane in sight, friends too; the locked one is boxed in red, its range is Newton\u0027s root of a sum of squares in double words, F3 walks the eye round the sky and F4 keeps it on the lock. A key latch keeps a tap shorter than a frame. MISSILE: four on the rails, Backspace fires. A missile is a round that steers: your velocity plus a kick, a motor, the air, gravity, four quarter steps a tick, and a fuse. Its head aims where the target will be, not where it is, and its fin may turn the velocity by 40 g a tick and no more. F5 rides it: the missile\u0027s heading and pitch are the angles of its velocity, an arctangent made from the sine table read backwards",
+                        "main":  "MISSILE.ASM",
+                        "buildable":  true,
+                        "size":  539269,
                         "video":  null,
                         "length":  null
+                    },
+                    {
+                        "id":  "L41",
+                        "folder":  "L41",
+                        "lecture":  "",
+                        "title":  "Unreal mode: real mode, DOS kept, and 4 GB",
+                        "about":  "A trick Max Muster (youtube.com/@maxmuster7003) wrote under lesson 27. A segment register is wider than sixteen bits: behind the selector is a hidden start, length and kind, filled from the GDT only by a load in protected mode. UNREAL1 is FLAT2 with one line left out: ES and FS get the flat 4 GB line in protected mode, and on the way back nobody puts the 64K line back - so in real mode, interrupts on, DOS printing, MOV [FS:EDI] with the 67h prefix reaches the whole megabyte above the first. UNREAL2 uses it: sixteen pictures of rings drawn into HIMEM\u0027s megabyte, shown a tick at a time by REP MOVS from FS to ES, the BIOS keeping the clock and the keys. Measured: DOSBox-X does not check a segment\u0027s length in real mode at all, so there every real mode is unreal; a 386 stops at exception 13",
+                        "main":  "UNREAL2.ASM",
+                        "buildable":  true,
+                        "size":  28541,
+                        "video":  null,
+                        "length":  null
+                    },
+                    {
+                        "id":  "L42",
+                        "folder":  "L42",
+                        "lecture":  "",
+                        "title":  "Real land: Da Nang, the light on it, and real numbers",
+                        "about":  "Lesson 28\u0027s flight over a real place. MAP: the island is gone, the map is a file - DANANG.MAP, 64 x 64 nodes of 409.6 m round Da Nang, each the average of the open elevation data inside its square (Terrain Tiles on AWS Open Data; SRTM data courtesy of the U.S. Geological Survey), made by TOOLS\\RealMap; the host reads it with DOS before protected mode, a map byte is 6.4 m, the colours are metres. LIGHT: the sun lights the ground - each node\u0027s light worked out once from its slope, by the cosine of its angle to the sun (Lambert\u0027s law); every square cut into two triangles; Gouraud\u0027s shading draws the light between the corners, so no edge shows. REAL: the jet\u0027s real numbers - 900 km/h, the turn g*(n - cos)/v, real air, the tapes in km/h and metres, the big aeroplanes at their real size, a 30 mm gun and a Mach 2.5 missile",
+                        "main":  "REAL.ASM",
+                        "buildable":  true,
+                        "size":  566167,
+                        "video":  null,
+                        "length":  null
+                    },
+                    {
+                        "id":  "L43",
+                        "folder":  "L43",
+                        "lecture":  "",
+                        "title":  "SVGA: VESA, the linear frame buffer, and Da Nang in 640 x 480",
+                        "about":  "Mode 13h is the VGA\u0027s; every mode above it is a card\u0027s, and every card numbers its modes its own way - so a program asks. VESAINFO asks the VESA BIOS (INT 10h, AH = 4Fh) for the card and its modes: size, bits a pixel, PITCH - the bytes a line takes in the card\u0027s memory - and where a linear frame buffer sits. LFB finds 640 x 480 x 8 by its size, sets it with 4000h added, and in Max Muster\u0027s way - DS = ES = our segment, 4 GB long after an unreal trip - copies a picture from above 1 MB into the card a line at a time, by the pitch, with REP MOVSD and no segment prefix. FLY480 is lesson 2A\u0027s REAL in 640 x 480: the world - the ground\u0027s triangles, the rounds, the missiles - draws into a 640 x 480 buffer with 32-bit addresses and a lens of 440; the glass - the tapes, the ladder, the words - stays 320 x 200 and is laid over it twice the size; the frame goes into the card by the pitch. SRTM data courtesy of the U.S. Geological Survey",
+                        "main":  "FLY480.ASM",
+                        "buildable":  true,
+                        "size":  576656,
+                        "video":  null,
+                        "length":  null,
+                        "cycles":  90000
+                    },
+                    {
+                        "id":  "L44",
+                        "folder":  "L44",
+                        "lecture":  "",
+                        "title":  "A Wavefront OBJ file: the cube, its materials, and a picture on it",
+                        "about":  "An OBJ file is text, a line a thing: v is a corner, x y z; f is a face, its corners by number - from one, in the order the v lines came. A cube\u0027s 12 triangles have 36 corners and only 8 points: each is written once, and the faces name them. Nothing is packed; the file is two tables, and the reader needs the first to draw the second. CUBE1 reads CUBE.OBJ with DOS a line at a time, turns its digits into fixed-point numbers, prints both tables, and turns the cube in lesson 2B\u0027s 640 x 480 - a face whose corners go round clockwise on the screen shows its back and is not drawn. CUBE2 reads COLOUR.OBJ: mtllib names COLOUR.MTL, usemtl names a material, and the MTL\u0027s Kd colour goes into the DAC - the two files are joined by nothing but the names. CUBE3 reads DICE.OBJ: vt is a point in the picture, f\u0027s corners are v/vt, and the MTL\u0027s map_Kd names DICE.BMP, an 8-bit picture DOS reads straight into memory; each triangle carries u and v across its rows - affine texture mapping. The format\u0027s own description: paulbourke.net/dataformats/obj and /mtl",
+                        "main":  "CUBE3.ASM",
+                        "buildable":  true,
+                        "size":  89044,
+                        "video":  null,
+                        "length":  null,
+                        "cycles":  90000
+                    },
+                    {
+                        "id":  "L45",
+                        "folder":  "L45",
+                        "lecture":  "",
+                        "title":  "The aeroplanes from OBJ files: the traffic made in a modeller, read by the game",
+                        "about":  "Lesson 1E drew the traffic from tables of thirteen corners typed into the source. Now each type is a Wavefront OBJ with its MTL - FIGHTER, BOMBER, PICKET, TRANSPRT, TANKER - 300 to 570 triangles each, at their real size in metres, made by TOOLS\\PlaneGen the way Blender exports: y up, the nose towards -z. The host carries the ten files into memory as they are; the game reads their letters at its first frame with lesson 2C\u0027s reader - v, f, usemtl, newmtl, Kd - and works out every triangle\u0027s normal from its corners. Each frame an aeroplane is turned by its heading (your own, seen with F3, by its pitch and roll too), the sun is turned into its frame so every triangle\u0027s light is three multiplies, and a pixel is kept only where it is nearer than what is there: a depth buffer, because a wing hides its own fuselage. Export your own model from Blender as FIGHTER.OBJ and it flies in the fighter\u0027s place. SRTM data courtesy of the U.S. Geological Survey",
+                        "main":  "FLYOBJ.ASM",
+                        "buildable":  true,
+                        "size":  596614,
+                        "video":  null,
+                        "length":  null,
+                        "cycles":  200000
+                    },
+                    {
+                        "id":  "L46",
+                        "folder":  "L46",
+                        "lecture":  "",
+                        "title":  "The cockpit: a skin, places for the instruments, and the world cut to the window",
+                        "about":  "Lesson 2D\u0027s flight in OWL FLY III\u0027s cockpit. The cockpit is a skin - COCKPIT.BMP, 320 x 200, colour nought the window - with places for the instruments, and the world is drawn only where the window shows it: the fillers stop at the window\u0027s last row, and the eye looks out of the window\u0027s middle. F2 takes it down. SRTM data courtesy of the U.S. Geological Survey",
+                        "main":  "FLYCKP.ASM",
+                        "buildable":  true,
+                        "size":  599609,
+                        "video":  null,
+                        "length":  null,
+                        "cycles":  200000
                     }
                 ]
 }

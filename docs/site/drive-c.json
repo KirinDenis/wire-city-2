@@ -1,5 +1,5 @@
 {
-    "made":  "2026-10-22 11:14",
+    "made":  "2026-12-01 19:12",
     "source":  "released",
     "from":  {
                  "OWLFLY3":  "owlfly3_v19.jsdos",
@@ -8,7 +8,8 @@
                  "TRAINER":  "field_v32.jsdos",
                  "WIRECITY":  "wirecity_v4.jsdos",
                  "MULTSOKO":  "GAMES\\MULTSOKO",
-                 "MULTSOK2":  "GAMES\\MULTSOK2"
+                 "MULTSOK2":  "GAMES\\MULTSOK2",
+                 "STARRAID":  "GAMES\\STARRAID"
              },
     "files":  [
                   {
@@ -190,6 +191,14 @@
                   {
                       "path":  "GAMES/MULTSOK2/RUN.BAT",
                       "size":  128
+                  },
+                  {
+                      "path":  "GAMES/STARRAID/STARRAID.COM",
+                      "size":  15875
+                  },
+                  {
+                      "path":  "GAMES/STARRAID/RUN.BAT",
+                      "size":  90
                   }
               ]
 }

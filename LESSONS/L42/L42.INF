@@ -1,0 +1,11 @@
+.title  Real land: Da Nang, the light on it, and real numbers
+.what   Lesson 28's flight over a real place. MAP: the island is gone, the map is a file - DANANG.MAP, 64 x 64 nodes of 409.6 m round Da Nang, each the average of the open elevation data inside its square (Terrain Tiles on AWS Open Data; SRTM data courtesy of the U.S. Geological Survey), made by TOOLS\RealMap; the host reads it with DOS before protected mode, a map byte is 6.4 m, the colours are metres. LIGHT: the sun lights the ground - each node's light worked out once from its slope, by the cosine of its angle to the sun (Lambert's law); every square cut into two triangles; Gouraud's shading draws the light between the corners, so no edge shows. REAL: the jet's real numbers - 900 km/h, the turn g*(n - cos)/v, real air, the tapes in km/h and metres, the big aeroplanes at their real size, a 30 mm gun and a Mach 2.5 missile
+.tier   LESSON
+.main   REAL.ASM
+.needs  MAP.ASM LIGHT.ASM
+.build  FASM MAP.ASM MAP.EXE
+.build  FASM LIGHT.ASM LIGHT.EXE
+.build  FASM REAL.ASM REAL.EXE
+.run    REAL.EXE
+.uses   IMUL IDIV DIV SHRD CDQ PUSHAD POPAD
+.engine ENGINE\E_CPU.INC ENGINE\E_MATH.INC ENGINE\E_TERR.INC ENGINE\E_M3D.INC ENGINE\E_RAST.INC

@@ -14,6 +14,7 @@ One folder per workbench, and each one builds itself:
 |---|---|
 | [`HOUSE/`](HOUSE) | one city block, standing still, and a camera to walk round it — the game's own cells and rasteriser, with nothing flying. Where windows, textures and explosions get their look. |
 | [`OWLFLY4/`](OWLFLY4) | the experiments behind OWL FLY 4 — 32-bit code, VESA, full-motion video |
+| [`TOWN/`](TOWN) | towns over the Da Nang map, parked: FLYTOWN (the flight with a library of buildings on the terrain, CITIES.BIN from TOOLS\TownGen) and TOWN3 (an OBJ town turned on a table) |
 
 ## Building any of them
 

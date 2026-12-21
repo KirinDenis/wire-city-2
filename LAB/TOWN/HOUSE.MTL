@@ -1,0 +1,8 @@
+# HOUSE.MTL - made by TOOLS\TownGen: a name, its colour (Kd),
+# and for some a picture (map_Kd) the colour comes from instead.
+
+newmtl Walls
+Kd 0.880 0.800 0.620
+
+newmtl Roof
+Kd 0.700 0.270 0.170

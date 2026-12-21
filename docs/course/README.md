@@ -148,6 +148,12 @@ DOS commander's letters were hard to read.)
 - **A file of any size opens in the editor** (OWLOSUI sends text in parts):
   HOUSES.ASM, 188 KB, opens, edits at its last line and saves byte-exact.
 
+`?l=42&fresh` opens a lesson with its files as the course ships them - the
+menu's Lessons > Reset, as a link. A new disk never overwrites a lesson's
+files on A: (they may be the student's edits), so a lesson that changed
+while someone already had it needs this. The address drops `fresh` as the
+lesson opens: a reload keeps what was edited since.
+
 ## The tour - a video that presents the page
 
 `?tour=NAME` makes the page play a script of its own features (`tour.js`),

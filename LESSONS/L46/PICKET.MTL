@@ -1,0 +1,13 @@
+# A radar picket: two turboprops and the radar's dome on struts: the paints
+newmtl Top
+Kd 0.700 0.720 0.750
+newmtl Belly
+Kd 0.840 0.850 0.860
+newmtl Glass
+Kd 0.100 0.150 0.240
+newmtl Engine
+Kd 0.330 0.330 0.360
+newmtl Dome
+Kd 0.930 0.930 0.900
+newmtl Band
+Kd 0.160 0.160 0.180

@@ -1,0 +1,35 @@
+# HOUSES.MTL - made by TOOLS\TownGen: a name, its colour (Kd),
+# and for some a picture (map_Kd) the colour comes from instead.
+
+newmtl Grass
+Kd 0.300 0.480 0.220
+
+newmtl Walls
+Kd 0.880 0.800 0.620
+
+newmtl Roof
+Kd 0.700 0.270 0.170
+
+newmtl Panel
+Kd 0.660 0.660 0.630
+
+newmtl Shop
+Kd 0.750 0.240 0.200
+
+newmtl Concrete
+Kd 0.520 0.520 0.500
+
+newmtl Brick
+Kd 0.600 0.290 0.200
+
+newmtl Glass
+Kd 0.380 0.480 0.580
+
+newmtl Stack
+Kd 0.550 0.250 0.180
+
+newmtl Soot
+Kd 0.120 0.110 0.100
+
+newmtl Metal
+Kd 0.740 0.760 0.780

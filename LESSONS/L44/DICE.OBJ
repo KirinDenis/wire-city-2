@@ -1,0 +1,66 @@
+# DICE.OBJ - lesson 2C, step 3: the cube of step 1, with a picture on it.
+#
+# THE THIRD TABLE: vt, a point in the PICTURE. u goes right, v goes UP,
+# both 0 to 1 across the whole picture, whatever its size. DICE.BMP is the
+# die unfolded into a cross, 4 faces wide and 3 high:
+#
+#      v 0.75 +------+------+
+#             |      | top  |
+#      v 0.50 +------+------+------+------+
+#             | left |front |right | back |
+#      v 0.25 +------+------+------+------+
+#             |      |bottom|
+#      v 0    +------+------+
+#            u 0    0.25   0.5    0.75   1
+#
+# 14 points, not 8: where three faces meet at a corner of the cube, the
+# cross has them apart. So a corner of a face is TWO numbers, v/vt - the
+# point in space and the point in the picture - and the two tables are
+# counted separately.
+mtllib DICE.MTL
+o Dice
+v -1.000000 -1.000000 1.000000
+v 1.000000 -1.000000 1.000000
+v 1.000000 1.000000 1.000000
+v -1.000000 1.000000 1.000000
+v -1.000000 -1.000000 -1.000000
+v 1.000000 -1.000000 -1.000000
+v 1.000000 1.000000 -1.000000
+v -1.000000 1.000000 -1.000000
+# the middle row's bottom edge, left to right
+vt 0.000000 0.250000
+vt 0.250000 0.250000
+vt 0.500000 0.250000
+vt 0.750000 0.250000
+vt 1.000000 0.250000
+# its top edge
+vt 0.000000 0.500000
+vt 0.250000 0.500000
+vt 0.500000 0.500000
+vt 0.750000 0.500000
+vt 1.000000 0.500000
+# the top face's far edge
+vt 0.250000 0.750000
+vt 0.500000 0.750000
+# the bottom face's far edge
+vt 0.250000 0.000000
+vt 0.500000 0.000000
+usemtl Dice
+# front, z = 1: one
+f 1/2 2/3 3/8
+f 1/2 3/8 4/7
+# right, x = 1: three
+f 2/3 6/4 7/9
+f 2/3 7/9 3/8
+# back, z = -1: six
+f 6/4 5/5 8/10
+f 6/4 8/10 7/9
+# left, x = -1: four
+f 5/1 1/2 4/7
+f 5/1 4/7 8/6
+# top, y = 1: two
+f 4/7 3/8 7/12
+f 4/7 7/12 8/11
+# bottom, y = -1: five
+f 5/13 6/14 2/3
+f 5/13 2/3 1/2

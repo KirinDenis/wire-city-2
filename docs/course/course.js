@@ -511,6 +511,12 @@ export class CourseApp {
     await this.waitForScreen();
     await this.track(this.installDisk());
     const asked = lessonFromAddress(this.course.lessons);
+    // ?l=42&fresh: the lesson's files as the course ships them, over the ones
+    // on A: - Lessons > Reset, as a link. For a lesson that changed while
+    // someone was already flying it (2026-11-18, lesson 2A's light). The
+    // address loses `fresh` as the lesson opens, so a reload keeps edits.
+    const fresh = new URLSearchParams(globalThis.location?.search ?? '').has('fresh');
+    if (asked && fresh && asked.buildable) await this.track(this.install(asked, true));
     if (asked) { log.info('course', `the address asks for ${asked.id}`); await this.track(this.openLesson(asked)); }
     else this.list.show();
     this.owl.refresh?.();
@@ -624,9 +630,12 @@ export class CourseApp {
       `if not exist ${com} goto end`,
       'call GO.BAT',
       ':end', ''].join('\r\n'));
+    // A lesson may ask for a faster PC (.cycles in its .INF): lesson 2B
+    // fills 640 x 480, nearly five times mode 13h's pixels.
+    const cycles = (this.lesson && this.dir(this.lesson) === dir && this.lesson.cycles) || LESSON_CYCLES;
     await this.browser.write(`${dir}GO.BAT`, [
       '@echo off',
-      `config -set "cpu cycles=fixed ${LESSON_CYCLES}"`,
+      `config -set "cpu cycles=fixed ${cycles}"`,
       com,
       'pause', ''].join('\r\n'));
   }
@@ -735,7 +744,8 @@ export class CourseApp {
     this.builds = (this.builds ?? 0) + 1;      // a build waiting for FASM stops waiting
     this.placeDos();
     if (source === this.browser && /^\/DOS A Drive\/(LESSONS|EXAMPLES)\//i.test(dir) && /\.(COM|EXE)$/i.test(name)) {
-      await this.browser.write(`${dir}GO.BAT`, ['@echo off', `config -set "cpu cycles=fixed ${LESSON_CYCLES}"`, name.toUpperCase(), 'pause', ''].join('\r\n'));
+      const cycles = (this.lesson && this.dir(this.lesson) === dir && this.lesson.cycles) || LESSON_CYCLES;
+      await this.browser.write(`${dir}GO.BAT`, ['@echo off', `config -set "cpu cycles=fixed ${cycles}"`, name.toUpperCase(), 'pause', ''].join('\r\n'));
       return this.runDos(this.browser, dir, 'GO.BAT');
     }
     return this.runDos(source, dir, name);

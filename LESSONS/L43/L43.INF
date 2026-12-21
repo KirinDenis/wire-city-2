@@ -1,0 +1,12 @@
+.title  SVGA: VESA, the linear frame buffer, and Da Nang in 640 x 480
+.what   Mode 13h is the VGA's; every mode above it is a card's, and every card numbers its modes its own way - so a program asks. VESAINFO asks the VESA BIOS (INT 10h, AH = 4Fh) for the card and its modes: size, bits a pixel, PITCH - the bytes a line takes in the card's memory - and where a linear frame buffer sits. LFB finds 640 x 480 x 8 by its size, sets it with 4000h added, and in Max Muster's way - DS = ES = our segment, 4 GB long after an unreal trip - copies a picture from above 1 MB into the card a line at a time, by the pitch, with REP MOVSD and no segment prefix. FLY480 is lesson 2A's REAL in 640 x 480: the world - the ground's triangles, the rounds, the missiles - draws into a 640 x 480 buffer with 32-bit addresses and a lens of 440; the glass - the tapes, the ladder, the words - stays 320 x 200 and is laid over it twice the size; the frame goes into the card by the pitch. SRTM data courtesy of the U.S. Geological Survey
+.tier   LESSON
+.main   FLY480.ASM
+.needs  VESAINFO.ASM LFB.ASM
+.build  FASM VESAINFO.ASM VESAINFO.COM
+.build  FASM LFB.ASM LFB.COM
+.build  FASM FLY480.ASM FLY480.EXE
+.run    FLY480.EXE
+.cycles 90000
+.uses   INT LFS LGDT SMSW MOVS IMUL MUL DIV
+.engine ENGINE\E_CPU.INC ENGINE\E_MATH.INC ENGINE\E_TERR.INC ENGINE\E_M3D.INC ENGINE\E_RAST.INC

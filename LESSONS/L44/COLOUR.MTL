@@ -1,0 +1,36 @@
+# COLOUR.MTL - lesson 2C, step 2: the cube's materials.
+#
+# A material is a newmtl line, its name, and the lines under it up to the
+# next newmtl. Kd is its colour - red, green and blue, each 0 to 1.
+#
+# Blender writes more, and the first material below has all of it:
+#   Ns  how small and sharp the shine is      Ka  the colour in shadow
+#   Ks  the shine's colour                    Ke  the light it gives out
+#   Ni  how it bends light (glass)            d   how solid: 1 = not see-through
+#   illum  which lighting to use, by number
+# This lesson reads Kd and passes the rest over - a reader takes what it
+# understands and skips the lines it does not.
+newmtl Red
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.080000 0.060000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Blue
+Kd 0.080000 0.250000 0.850000
+
+newmtl Orange
+Kd 1.000000 0.450000 0.050000
+
+newmtl Green
+Kd 0.100000 0.600000 0.180000
+
+newmtl White
+Kd 0.920000 0.920000 0.900000
+
+newmtl Yellow
+Kd 1.000000 0.850000 0.100000

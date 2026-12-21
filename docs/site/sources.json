@@ -41,6 +41,12 @@
                       "title":  "MULTIPLAY SOKO II - crates onto the red marks, in a castle",
                       "what":  "Sokoban for up to eight on the network: EGA, CGA or Hercules, Sound Blaster, 60 levels",
                       "main":  "GAMES/MULTSOK2/MULTSOK2.ASM"
+                  },
+                  {
+                      "dir":  "STARRAID",
+                      "title":  "STAR RAID - a block of raiders marches down on your gun",
+                      "what":  "Four rows of raiders, bombs, waves that come lower; a KIT T_ARCADE game",
+                      "main":  "GAMES/STARRAID/STARRAID.ASM"
                   }
               ],
     "examples":  [
@@ -58,6 +64,11 @@
                          "title":  "The airshow",
                          "what":  "Takeoff, level-off, a full roll and a hard pull - a scripted keyframe performance",
                          "main":  "EXAMPLES/FLIGHT.ASM"
+                     },
+                     {
+                         "title":  "The grain",
+                         "what":  "A lit aeroplane in neon, shades mixed by a 4x4 Bayer matrix, four pixels a write - 386",
+                         "main":  "EXAMPLES/GRAIN.ASM"
                      },
                      {
                          "title":  "The hangar",

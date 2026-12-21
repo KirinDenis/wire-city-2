@@ -1,0 +1,33 @@
+# HOUSE.OBJ - lesson 2D, step 1: a cottage, made by TOOLS\TownGen.
+# A box of four walls and a roof of two slopes and two gables. Each
+# corner names its normal - v//vn - the way its face looks, a unit
+# long: the light comes from that.
+# 10 corners, 0 picture points, 6 normals, 8 faces = 14 triangles
+mtllib HOUSE.MTL
+v 5.000 3.000 3.500
+v -5.000 3.000 3.500
+v -5.000 0.000 3.500
+v 5.000 0.000 3.500
+v -5.000 3.000 -3.500
+v -5.000 0.000 -3.500
+v 5.000 3.000 -3.500
+v 5.000 0.000 -3.500
+v -5.000 5.660 0.000
+v 5.000 5.660 0.000
+vn 0.000 0.000 1.000
+vn -1.000 0.000 0.000
+vn 0.000 0.000 -1.000
+vn 1.000 0.000 0.000
+vn 0.000 0.796 -0.605
+vn 0.000 0.796 0.605
+o cottage
+usemtl Walls
+f 1//1 2//1 3//1 4//1
+f 2//2 5//2 6//2 3//2
+f 5//3 7//3 8//3 6//3
+f 7//4 1//4 4//4 8//4
+f 5//2 2//2 9//2
+f 10//4 1//4 7//4
+usemtl Roof
+f 9//5 10//5 7//5 5//5
+f 2//6 1//6 10//6 9//6

@@ -1,0 +1,12 @@
+.title  A Wavefront OBJ file: the cube, its materials, and a picture on it
+.what   An OBJ file is text, a line a thing: v is a corner, x y z; f is a face, its corners by number - from one, in the order the v lines came. A cube's 12 triangles have 36 corners and only 8 points: each is written once, and the faces name them. Nothing is packed; the file is two tables, and the reader needs the first to draw the second. CUBE1 reads CUBE.OBJ with DOS a line at a time, turns its digits into fixed-point numbers, prints both tables, and turns the cube in lesson 2B's 640 x 480 - a face whose corners go round clockwise on the screen shows its back and is not drawn. CUBE2 reads COLOUR.OBJ: mtllib names COLOUR.MTL, usemtl names a material, and the MTL's Kd colour goes into the DAC - the two files are joined by nothing but the names. CUBE3 reads DICE.OBJ: vt is a point in the picture, f's corners are v/vt, and the MTL's map_Kd names DICE.BMP, an 8-bit picture DOS reads straight into memory; each triangle carries u and v across its rows - affine texture mapping. The format's own description: paulbourke.net/dataformats/obj and /mtl
+.tier   LESSON
+.main   CUBE3.ASM
+.needs  CUBE1.ASM CUBE2.ASM CUBE.OBJ COLOUR.OBJ COLOUR.MTL DICE.OBJ DICE.MTL DICE.BMP
+.build  FASM CUBE1.ASM CUBE1.COM
+.build  FASM CUBE2.ASM CUBE2.COM
+.build  FASM CUBE3.ASM CUBE3.COM
+.run    CUBE3.COM
+.cycles 90000
+.uses   INT DIV IDIV IMUL CDQ CMPS STOS MOVS LGDT SMSW
+.engine ENGINE\E_CPU.INC

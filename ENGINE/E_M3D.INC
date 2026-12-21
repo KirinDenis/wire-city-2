@@ -12,6 +12,10 @@
 ;     pofs,horiz,swayx,swayy            dw - horizon shift / view float
 ;     wdx,wdz,rc_x,rc_z                   dw - ROTXZ in/out
 ;     ptmp,rddx,rddy,rsxo               dw - projection scratch
+;  and MAY define
+;     SCRCX          - the screen's middle column, BEFORE this include. A
+;                      program that leaves it out gets 160, mode 13h's
+;                      middle (lesson 2B's 640 x 480 says 320)
 ; ============================================================================
 CLAMPAX:
         cmp  ax,4000
@@ -197,7 +201,11 @@ end if
 ; ============================================================================
 if ~ defined NOMUL
 APPLYROLL:
+if defined SCRCX
+        sub  ax,SCRCX           ; rddx,rddy = offset from the view centre
+else
         sub  ax,160             ; rddx,rddy = offset from the view centre
+end if
         mov  [rddx],ax
         sub  dx,[horiz]         ; roll pivots on the pitch horizon
         mov  [rddy],dx
@@ -213,7 +221,11 @@ APPLYROLL:
         idiv bx
         mov  bx,si
         sub  bx,ax
+if defined SCRCX
+        add  bx,SCRCX
+else
         add  bx,160
+end if
         mov  [rsxo],bx
         ; sy = 100 + (rddx*rsin + rddy*rcos)/256
         mov  ax,[rddx]
@@ -269,7 +281,11 @@ PROJPT: push dx                 ; save ry
         imul bx                 ; DX:AX = rx*FOCAL
         idiv cx                 ; AX = rx*FOCAL/rz
 .sxadd:
+if defined SCRCX
+        add  ax,SCRCX           ; sx_raw (the includer's screen centre)
+else
         add  ax,160             ; sx_raw (screen centre x = 160)
+end if
         add  ax,[swayx]         ; view float
         call CLAMPAX            ; clamp BEFORE roll so APPLYROLL can't overflow
         mov  [ptmp],ax

@@ -72,6 +72,16 @@ $picked += Get-ChildItem -File (Join-Path $root "TOOLS\KC")
 $picked += Pick "ENGINE" '\.INC$'
 foreach ($d in Get-ChildItem (Join-Path $root "LESSONS") -Directory | Where-Object { $_.Name -match '^L\d\d$' }) {
   $picked += Pick "LESSONS\$($d.Name)" $TEXT          # the lesson's own folder, not its WEB\ copies
+  # ...and its maps: lesson 2A (L42) flies over a real place, DANANG.MAP,
+  # 4096 bytes of height the program reads with DOS. No lesson has a
+  # linker's .MAP - FASM writes none - so the extension is the map's.
+  $picked += Pick "LESSONS\$($d.Name)" '\.MAP$'
+  # ...and its models: lessons 2C and 2D (L44, L45) read Wavefront files at run time -
+  # the .OBJ and .MTL text, and the .BMP picture an MTL names. Most lesson
+  # folders hold another .OBJ, EGAVGA.OBJ: the notebook's linker object, not
+  # a model. A model is text and opens with a '#' comment, so that is the test.
+  $picked += Pick "LESSONS\$($d.Name)" '\.(OBJ|MTL|BMP)$' |
+    Where-Object { $_.Extension -ne '.OBJ' -or [IO.File]::ReadAllBytes($_.FullName)[0] -eq 35 }
   # ...and its notebook, when the notebook carries its own BGI driver (lesson
   # 18 on). The older ones load EGAVGA.BGI from D:\BGI, which the course disk
   # does not have, so shipping them would only ship an error message.
@@ -100,6 +110,8 @@ $picked += Pick "GAMES\MULTSOKO" $TEXT
 $picked += Pick "GAMES\MULTSOKO" '\.COM$'
 $picked += Pick "GAMES\MULTSOK2" $TEXT
 $picked += Pick "GAMES\MULTSOK2" '\.(COM|DAT)$'
+$picked += Pick "GAMES\STARRAID" $TEXT
+$picked += Pick "GAMES\STARRAID" '\.COM$'
 $picked += Get-Item (Join-Path $root "TOOLS\OBJ2DAT.COM")
 # The KIT: proven blocks a model glues a game from (docs\guide\KIT.MD). Its
 # sources, recipes, art and templates; the tests' data (a test clip and its
@@ -146,9 +158,12 @@ foreach ($id in $ids) {
   $dir = Join-Path $root "LESSONS\$folder"
   $inf = Join-Path $dir "$folder.INF"
   $v = $videos[$id]
-  $title = $null; $what = ''; $main = $null; $builds = @()
+  $title = $null; $what = ''; $main = $null; $builds = @(); $cycles = $null
   if (Test-Path $inf) {
     foreach ($l in Get-Content $inf) {
+      # .cycles N: the DOS PC's speed for this lesson's program, when the
+      # course's one speed is too slow for it (lesson 2B's 640 x 480).
+      if ($l -match '^\.cycles\s+(\d+)') { $cycles = [int]$Matches[1] }
       if ($l -match '^\.title\s+(.*)') { $title = $Matches[1].Trim() }
       if ($l -match '^\.what\s+(.*)')  { $what  = $Matches[1].Trim() }
       if ($l -match '^\.main\s+(.*)')  { $main  = $Matches[1].Trim() }
@@ -166,11 +181,13 @@ foreach ($id in $ids) {
   $lecture = if ($v -and $v.title -match 'Lecture ([0-9A-F]+B?)') { $Matches[1] } else { '' }
   $buildable = [bool]($main -and $build -like 'FASM*')
   $size = if ($main -and (Test-Path (Join-Path $dir $main))) { (Get-Item (Join-Path $dir $main)).Length } else { 0 }
-  $lessons += [ordered]@{
+  $entry = [ordered]@{
     id = $id; folder = $folder; lecture = $lecture; title = $title; about = $what
     main = $main; buildable = $buildable; size = $size
     video = if ($v) { $v.id } else { $null }; length = if ($v) { $v.length } else { $null }
   }
+  if ($cycles) { $entry.cycles = $cycles }
+  $lessons += $entry
 }
 
 $json = [ordered]@{

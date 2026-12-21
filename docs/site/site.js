@@ -170,6 +170,10 @@ const GAMES = [
     about: 'Crates onto the red marks, in a castle seen from above: a black floor with candies on it, walls of big stones overgrown with green, a moat, ' +
       'a park with oaks, fountains and statues. Every crate home and the gate rises: out through it, and the winner of the level is on the podium.',
     keys: 'arrows or W A S D walk and push, Backspace or U a step back, Space a mine, Q/E turn, V isometric, Z close up, R R anew, N N / P P next or previous' },
+  { key: 'starraid', name: 'STAR RAID', dir: 'STARRAID', hint: 'A block of raiders marches down on your gun: bombs, waves, a score; one small source',
+    about: 'Four rows of raiders march sideways as one; at a wall the block steps down and turns, and the fewer are left the faster it marches. ' +
+      'The lowest of each column drops bombs. Clear the block and the next comes in lower. Grown from the kit\'s T_ARCADE template.',
+    keys: 'arrows move, Space fires, Enter plays, Esc quits' },
 ];
 
 /**
@@ -232,7 +236,7 @@ const ADDRESS_PLAYS = {
   owlfly3: { game: 'owlfly3' }, owlfly3h: { game: 'owlfly3', machine: 'hercules' }, owlfly2: { game: 'owlfly2' },
   owlfly: { game: 'owlfly' }, trainer: { game: 'trainer' }, field: { game: 'trainer' }, wirecity: { game: 'wirecity' },
   multsoko: { game: 'multsoko' }, sokoban: { game: 'multsoko' },
-  multsoko2: { game: 'multsoko2' }, multsok2: { game: 'multsoko2' },
+  multsoko2: { game: 'multsoko2' }, multsok2: { game: 'multsoko2' }, starraid: { game: 'starraid' },
   jet: { example: 'JET' }, terra: { example: 'TERRA' }, relief: { example: 'RELIEF' }, smoke: { example: 'SMOKE' }, avio: { example: 'AVIO' },
 };
 
