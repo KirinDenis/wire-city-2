@@ -71,6 +71,15 @@ LOCAL.BAT
 # (the global *.obj above catches TASM output; res/ holds Blender exports)
 !GAMES/*/res/*.obj
 !TOOLS/TRAINER.OBJ
+# Lesson 2C reads Wavefront files at run time: they are the lesson's sources.
+# Its notebook's EGAVGA.OBJ is still a linker object, made by MAKEINFO.
+!LESSONS/L44/*.OBJ
+LESSONS/L44/EGAVGA.OBJ
+# Lesson 2D's game reads its five aeroplanes from Wavefront files.
+!LESSONS/L45/*.OBJ
+LESSONS/L45/EGAVGA.OBJ
+# The towns, parked: the OBJ the town viewer reads.
+!LAB/TOWN/*.OBJ
 
 # Debug harness: keep the folders, drop the noise (shots, flight logs,
 # the compiled exe); sources and scenarios stay tracked
@@ -217,3 +226,6 @@ TOOLS/REFGEN/*.LOG
 docs/course/tour/
 # The site's, the same (docs/site/tour.js) - and what its takes hand the page (a game's ZIP).
 docs/site/tour/
+/build
+*.onnx
+*.TXT
